@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لیگ‌ساز موبایل حرفه‌ای</title>
+
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- کتابخانه آیکون‌های فونت‌آوسام -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(22, 30, 49, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.4);
+      --secondary: #06b6d4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #a855f7, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .active-league-badge {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--secondary);
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+    }
+
+    .app-screen {
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+
+    .app-screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .m-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-m {
+      border: none;
+      outline: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-m-primary {
+      background: linear-gradient(135deg, var(--primary), #a855f7);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .btn-m-success {
+      background: var(--success);
+    }
+
+    .btn-m:active {
+      transform: scale(0.96);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 0;
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-tab i {
+      font-size: 1.2rem;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+    }
+
+    .nav-tab.active i {
+      text-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .list-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .list-item.selected {
+      border-color: var(--primary);
+      background: rgba(139, 92, 246, 0.08);
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag-team {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .category-section {
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .category-title {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .match-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .match-body-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .team-block {
+      text-align: center;
+    }
+
+    .team-name-text {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .btn-counter {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-counter.plus { background: var(--success); }
+    .btn-counter.minus { background: var(--danger); }
+
+    .score-display {
+      font-size: 1.1rem;
+      font-weight: 900;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .match-vs {
+      font-weight: 900;
+      color: var(--warning);
+      font-size: 0.8rem;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    th, td {
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    td.team-col {
+      text-align: right;
+      font-weight: 700;
+      padding-right: 8px;
+    }
+
+    .rank-num {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    tr:nth-child(1) .rank-num { background: var(--warning); color: #000; }
+    tr:nth-child(2) .rank-num { background: #94a3b8; color: #000; }
+    tr:nth-child(3) .rank-num { background: #b45309; color: white; }
+
+    .bottom-sheet {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .bottom-sheet.active {
+      display: flex;
+    }
+
+    .sheet-content {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--card-border);
+      padding: 20px;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s cubic-bezier(0.32, 0.94, 0.6, 1) forwards;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .sheet-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: white;
+      font-family: inherit;
+      outline: none;
+      font-size: 0.85rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .empty-state i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر اپلیکیشن -->
+  <header>
+    <h1><i class="fa-solid fa-trophy"></i> لیگ‌ساز جیبی</h1>
+    <div class="active-league-badge" id="headerActiveLeague">انتخاب نشده</div>
+  </header>
+
+  <!-- صفحه ۱: لیگ‌ها -->
+  <div id="screenLeagues" class="app-screen active">
+    <button class="btn-m btn-m-primary" onclick="openSheet('sheetCreateLeague')">
+      <i class="fa-solid fa-plus"></i> ساخت لیگ جدید
+    </button>
+    
+    <div class="m-card">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-list-ul"></i> لیست لیگ‌های شما</h2>
+      </div>
+      <div id="leagueListContainer"></div>
+    </div>
+  </div>
+
+  <!-- صفحه ۲: بازی‌ها -->
+  <div id="screenMatches" class="app-screen">
+    <button class="btn-m btn-m-primary" onclick="openMatchCreationSheet()">
+      <i class="fa-solid fa-futbol"></i> افزودن بازی جدید
+    </button>
+
+    <div id="matchesListContainer"></div>
+  </div>
+
+  <!-- صفحه ۳: جدول رده‌بندی کل -->
+  <div id="screenLeaderboard" class="app-screen">
+    <div class="m-card">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-ranking-star"></i> لیدربورد کل (مجموع همه‌ی دسته‌ها)</h2>
+      </div>
+      <div id="leaderboardContainer"></div>
+    </div>
+  </div>
+
+  <!-- صفحه ۴: مدیریت تیم‌ها -->
+  <div id="screenTeams" class="app-screen">
+    <div class="m-card">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-users"></i> مدیریت تیم‌های لیگ</h2>
+      </div>
+      
+      <div class="input-group">
+        <label>اضافه کردن تیم جدید به لیگ فعلی</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="quickTeamInput" placeholder="نام تیم جدید..." style="flex: 1;" />
+          <button class="btn-m btn-m-success" onclick="addQuickTeam()"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+
+      <div id="teamsManagerContainer"></div>
+    </div>
+  </div>
+
+  <!-- ناوبری پایینی موبایل -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" onclick="switchTab(0, 'screenLeagues')">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>لیگ‌ها</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab(1, 'screenMatches')">
+      <i class="fa-solid fa-gamepad"></i>
+      <span>بازی‌ها</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab(2, 'screenLeaderboard')">
+      <i class="fa-solid fa-chart-simple"></i>
+      <span>جدول</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab(3, 'screenTeams')">
+      <i class="fa-solid fa-user-group"></i>
+      <span>تیم‌ها</span>
+    </button>
+  </nav>
+
+  <!-- مودال ساخت لیگ جدید -->
+  <div class="bottom-sheet" id="sheetCreateLeague" onclick="closeSheetOnOuterClick(event)">
+    <div class="sheet-content">
+      <div class="sheet-header">
+        <h3><i class="fa-solid fa-circle-plus"></i> ساخت لیگ جدید</h3>
+        <button class="sheet-close" onclick="closeSheet('sheetCreateLeague')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="input-group">
+        <label>نام لیگ</label>
+        <input type="text" id="leagueNameInput" placeholder="مثلاً: جام رمضان" />
+      </div>
+
+      <div class="input-group">
+        <label>تیم‌ها (با ویرگول جدا کنید)</label>
+        <input type="text" id="leagueTeamsInput" placeholder="مثلاً: تیم الف, تیم ب, تیم ج" />
+      </div>
+
+      <button class="btn-m btn-m-primary" style="width: 100%; margin-top: 10px;" onclick="createLeague()">
+        <i class="fa-solid fa-check"></i> ذخیره و ساخت لیگ
+      </button>
+    </div>
+  </div>
+
+  <!-- مودال افزودن بازی -->
+  <div class="bottom-sheet" id="sheetCreateMatch" onclick="closeSheetOnOuterClick(event)">
+    <div class="sheet-content">
+      <div class="sheet-header">
+        <h3><i class="fa-solid fa-futbol"></i> افزودن بازی جدید</h3>
+        <button class="sheet-close" onclick="closeSheet('sheetCreateMatch')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="matchSheetForm"></div>
+    </div>
+  </div>
+
+  <script>
+    let leagues = JSON.parse(localStorage.getItem("mobile_leagues")) || [];
+    let selectedLeagueId = localStorage.getItem("mobile_selected_id") || null;
+
+    function saveData() {
+      localStorage.setItem("mobile_leagues", JSON.stringify(leagues));
+      localStorage.setItem("mobile_selected_id", selectedLeagueId || "");
+    }
+
+    function generateId() {
+      return "_" + Math.random().toString(36).slice(2, 11);
+    }
+
+    function getSelectedLeague() {
+      return leagues.find(l => l.id === selectedLeagueId) || null;
+    }
+
+    function switchTab(index, screenId) {
+      document.querySelectorAll(".nav-tab").forEach(tab => tab.classList.remove("active"));
+      document.querySelectorAll(".app-screen").forEach(screen => screen.classList.remove("active"));
+
+      document.querySelectorAll(".nav-tab")[index].classList.add("active");
+      document.getElementById(screenId).classList.add("active");
+
+      renderAll();
+    }
+
+    function openSheet(id) {
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function closeSheetOnOuterClick(event) {
+      if (event.target.classList.contains("bottom-sheet")) {
+        event.target.classList.remove("active");
+      }
+    }
+
+    function createLeague() {
+      const nameInput = document.getElementById("leagueNameInput");
+      const teamsInput = document.getElementById("leagueTeamsInput");
+
+      const name = nameInput.value.trim();
+      const teams = teamsInput.value.split(",")
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      if (!name) {
+        alert("لطفاً نام لیگ را وارد کنید.");
+        return;
+      }
+
+      const newLeague = {
+        id: generateId(),
+        name: name,
+        teams: teams,
+        matches: []
+      };
+
+      leagues.push(newLeague);
+      selectedLeagueId = newLeague.id;
+      saveData();
+
+      nameInput.value = "";
+      teamsInput.value = "";
+      closeSheet("sheetCreateLeague");
+      renderAll();
+    }
+
+    function selectLeague(id) {
+      selectedLeagueId = id;
+      saveData();
+      renderAll();
+    }
+
+    function deleteLeague(id, event) {
+      event.stopPropagation();
+      if (!confirm("آیا مایل به حذف این لیگ هستید؟")) return;
+
+      leagues = leagues.filter(l => l.id !== id);
+      if (selectedLeagueId === id) {
+        selectedLeagueId = leagues.length > 0 ? leagues[0].id : null;
+      }
+      saveData();
+      renderAll();
+    }
+
+    function addQuickTeam() {
+      const league = getSelectedLeague();
+      if (!league) {
+        alert("ابتدا یک لیگ بسازید یا انتخاب کنید.");
+        return;
+      }
+
+      const input = document.getElementById("quickTeamInput");
+      const teamName = input.value.trim();
+
+      if (!teamName) return;
+
+      if (league.teams.includes(teamName)) {
+        alert("این تیم از قبل وجود دارد.");
+        return;
+      }
+
+      league.teams.push(teamName);
+      saveData();
+      input.value = "";
+      renderAll();
+    }
+
+    function deleteTeam(teamName) {
+      const league = getSelectedLeague();
+      if (!league) return;
+
+      if (!confirm(`آیا مطمئن هستید که می‌خواهید تیم «${teamName}» را حذف کنید؟ با این کار بازی‌های مربوط به این تیم نیز حذف می‌شوند.`)) return;
+
+      // حذف تیم
+      league.teams = league.teams.filter(t => t !== teamName);
+      // حذف بازی‌های تیم
+      league.matches = league.matches.filter(m => m.team1 !== teamName && m.team2 !== teamName);
+
+      saveData();
+      renderAll();
+    }
+
+    function openMatchCreationSheet() {
+      const league = getSelectedLeague();
+      const formContainer = document.getElementById("matchSheetForm");
+
+      if (!league) {
+        formContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i>لطفاً ابتدا یک لیگ بسازید یا انتخاب کنید.</div>`;
+        openSheet("sheetCreateMatch");
+        return;
+      }
+
+      if (league.teams.length < 2) {
+        formContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i>برای ساخت بازی حداقل به ۲ تیم در لیگ نیاز دارید.</div>`;
+        openSheet("sheetCreateMatch");
+        return;
+      }
+
+      const teamOptions = league.teams.map(t => `<option value="${t}">${t}</option>`).join("");
+
+      formContainer.innerHTML = `
+        <div class="input-group">
+          <label>تیم اول</label>
+          <select id="selectTeam1">${teamOptions}</select>
+        </div>
+
+        <div class="input-group">
+          <label>تیم دوم</label>
+          <select id="selectTeam2">${teamOptions}</select>
+        </div>
+
+        <div class="input-group">
+          <label>نام دسته</label>
+          <input type="text" id="groupNameInput" value="دسته اول" />
+        </div>
+
+        <button class="btn-m btn-m-primary" style="width: 100%; margin-top: 10px;" onclick="saveTripleMatches()">
+          <i class="fa-solid fa-floppy-disk"></i> ایجاد ۳ بازی در این دسته
+        </button>
+      `;
+
+      openSheet("sheetCreateMatch");
+    }
+
+    function saveTripleMatches() {
+      const league = getSelectedLeague();
+      if (!league) return;
+
+      const t1 = document.getElementById("selectTeam1").value;
+      const t2 = document.getElementById("selectTeam2").value;
+      const groupName = document.getElementById("groupNameInput").value.trim() || "دسته اول";
+
+      if (t1 === t2) {
+        alert("تیم اول و دوم نمی‌توانند یکی باشند.");
+        return;
+      }
+
+      // ایجاد ۳ مسابقه در دسته مشخص شده با وضعیت فعال (بازی نشده)
+      for (let i = 1; i <= 3; i++) {
+        league.matches.push({
+          id: generateId(),
+          group: groupName,
+          matchNum: i,
+          team1: t1,
+          team2: t2,
+          score1: 0,
+          score2: 0,
+          played: false // ثبت برای فعال شدن/نشدن مسابقه در محاسبات
+        });
+      }
+
+      saveData();
+      closeSheet("sheetCreateMatch");
+      renderAll();
+    }
+
+    function changeScore(matchId, teamNum, delta) {
+      const league = getSelectedLeague();
+      if (!league) return;
+
+      const match = league.matches.find(m => m.id === matchId);
+      if (!match) return;
+
+      if (teamNum === 1) {
+        match.score1 = Math.max(0, match.score1 + delta);
+      } else {
+        match.score2 = Math.max(0, match.score2 + delta);
+      }
+
+      // به محض تغییر امتیاز، بازی به عنوان انجام شده در نظر گرفته می‌شود
+      match.played = true;
+
+      saveData();
+      renderAll();
+    }
+
+    function deleteMatch(matchId) {
+      const league = getSelectedLeague();
+      if (!league) return;
+
+      if (!confirm("آیا مایل به حذف این مسابقه هستید؟")) return;
+
+      league.matches = league.matches.filter(m => m.id !== matchId);
+      saveData();
+      renderAll();
+    }
+
+    function deleteGroup(groupName) {
+      const league = getSelectedLeague();
+      if (!league) return;
+
+      if (!confirm(`آیا مایل به حذف کامل دسته «${groupName}» و مسابقات آن هستید؟`)) return;
+
+      league.matches = league.matches.filter(m => m.group !== groupName);
+      saveData();
+      renderAll();
+    }
+
+    // منطق محاسباتی کاملاً دقیق لیدربورد فوتبال
+    function calculateLeaderboard(league) {
+      const stats = {};
+
+      // ۱. ثبت اولیه تمام تیم‌ها با مقدار صفر (امتیاز همه در ابتدا صفر است)
+      league.teams.forEach(team => {
+        stats[team] = {
+          team,
+          played: 0,
+          win: 0,
+          draw: 0,
+          lose: 0,
+          gf: 0,
+          ga: 0,
+          gd: 0,
+          pts: 0
+        };
+      });
+
+      // ۲. بررسی تک‌تک مسابقات
+      league.matches.forEach(m => {
+        // اگر بازی هنوز انجام نشده باشد (کاربر روی دکمه‌های + یا - کلیک نکرده باشد) در لیدربورد محاسبه نمی‌شود
+        if (!m.played) return;
+
+        const t1 = stats[m.team1];
+        const t2 = stats[m.team2];
+
+        if (!t1 || !t2) return;
+
+        // تعداد بازی‌ها
+        t1.played++;
+        t2.played++;
+
+        // گل‌های زده و خورده
+        t1.gf += m.score1;
+        t1.ga += m.score2;
+        t2.gf += m.score2;
+        t2.ga += m.score1;
+
+        // تفاضل گل
+        t1.gd = t1.gf - t1.ga;
+        t2.gd = t2.gf - t2.ga;
+
+        // محاسبه امتیاز بر اساس نتایج فوتبال
+        if (m.score1 > m.score2) {
+          t1.win++;
+          t2.lose++;
+          t1.pts += 3; // برد ۳ امتیاز
+        } else if (m.score1 < m.score2) {
+          t2.win++;
+          t1.lose++;
+          t2.pts += 3; // برد ۳ امتیاز
+        } else {
+          t1.draw++;
+          t2.draw++;
+          t1.pts += 1; // مساوی ۱ امتیاز
+          t2.pts += 1; // مساوی ۱ امتیاز
+        }
+      });
+
+      // ۳. مرتب‌سازی: امتیاز بیشتر -> تفاضل بیشتر -> گل زده بیشتر
+      return Object.values(stats).sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.gd !== a.gd) return b.gd - a.gd;
+        return b.gf - a.gf;
+      });
+    }
+
+    function renderAll() {
+      const league = getSelectedLeague();
+
+      const headerBadge = document.getElementById("headerActiveLeague");
+      headerBadge.textContent = league ? league.name : "انتخاب نشده";
+
+      // ۱. نمایش بخش لیگ‌ها
+      const leagueListContainer = document.getElementById("leagueListContainer");
+      if (leagues.length === 0) {
+        leagueListContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-folder-open"></i>
+            هنوز لیگی نساخته‌اید. از دکمه بالا استفاده کنید.
+          </div>
+        `;
+      } else {
+        leagueListContainer.innerHTML = leagues.map(l => `
+          <div class="list-item ${l.id === selectedLeagueId ? 'selected' : ''}" onclick="selectLeague('${l.id}')">
+            <div>
+              <div style="font-weight: 700;">${l.name}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                ${l.teams.length} تیم • ${l.matches.length} مسابقه کل
+              </div>
+            </div>
+            <button class="sheet-close" style="background: rgba(239, 68, 68, 0.15); color: var(--danger)" onclick="deleteLeague('${l.id}', event)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join("");
+      }
+
+      // ۲. نمایش بازی‌ها
+      const matchesListContainer = document.getElementById("matchesListContainer");
+      if (!league) {
+        matchesListContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-shield-halved"></i>لطفاً ابتدا یک لیگ انتخاب یا ایجاد کنید.</div>`;
+      } else if (league.matches.length === 0) {
+        matchesListContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-circle-question"></i>هنوز هیچ مسابقه‌ای ثبت نشده است.</div>`;
+      } else {
+        const groups = {};
+        league.matches.forEach(m => {
+          if (!groups[m.group]) groups[m.group] = [];
+          groups[m.group].push(m);
+        });
+
+        matchesListContainer.innerHTML = Object.keys(groups).map(gName => `
+          <div class="category-section">
+            <div class="category-title">
+              <span><i class="fa-solid fa-folder"></i> ${gName}</span>
+              <button class="btn-m" onclick="deleteGroup('${gName}')" style="background: rgba(239, 68, 68, 0.15); color: var(--danger); padding: 4px 8px; font-size: 0.7rem; border-radius: 8px;">
+                <i class="fa-solid fa-trash-can"></i> حذف دسته
+              </button>
+            </div>
+            ${groups[gName].map(m => `
+              <div class="match-item">
+                <div class="match-header">
+                  <span>بازی شماره ${m.matchNum}</span>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <span style="color: ${m.played ? 'var(--success)' : 'var(--text-muted)'}; font-size: 0.7rem;">
+                      <i class="fa-solid fa-circle"></i> ${m.played ? 'ثبت شده' : 'بازی نشده'}
+                    </span>
+                    <button class="sheet-close" onclick="deleteMatch('${m.id}')" style="background: rgba(239, 68, 68, 0.15); color: var(--danger); width: 22px; height: 22px; border-radius: 6px; font-size: 0.7rem;">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="match-body-row">
+                  <div class="team-block">
+                    <div class="team-name-text">${m.team1}</div>
+                    <div class="counter-controls">
+                      <button class="btn-counter minus" onclick="changeScore('${m.id}', 1, -1)">-</button>
+                      <span class="score-display">${m.score1}</span>
+                      <button class="btn-counter plus" onclick="changeScore('${m.id}', 1, 1)">+</button>
+                    </div>
+                  </div>
+
+                  <div class="match-vs">vs</div>
+
+                  <div class="team-block">
+                    <div class="team-name-text">${m.team2}</div>
+                    <div class="counter-controls">
+                      <button class="btn-counter minus" onclick="changeScore('${m.id}', 2, -1)">-</button>
+                      <span class="score-display">${m.score2}</span>
+                      <button class="btn-counter plus" onclick="changeScore('${m.id}', 2, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+      }
+
+      // ۳. لیدربورد زنده
+      const leaderboardContainer = document.getElementById("leaderboardContainer");
+      if (!league) {
+        leaderboardContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-shield-halved"></i>لیگی انتخاب نشده است.</div>`;
+      } else if (league.teams.length === 0) {
+        leaderboardContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-users-slash"></i>تیمی در لیگ نیست.</div>`;
+      } else {
+        const board = calculateLeaderboard(league);
+        leaderboardContainer.innerHTML = `
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30px;">#</th>
+                  <th style="text-align: right;">تیم</th>
+                  <th>بازی</th>
+                  <th>برد</th>
+                  <th>مساوی</th>
+                  <th>باخت</th>
+                  <th>تفاضل</th>
+                  <th>امتیاز</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${board.map((row, idx) => `
+                  <tr>
+                    <td><span class="rank-num">${idx + 1}</span></td>
+                    <td class="team-col">${row.team}</td>
+                    <td>${row.played}</td>
+                    <td>${row.win}</td>
+                    <td>${row.draw}</td>
+                    <td>${row.lose}</td>
+                    <td>${row.gd > 0 ? '+' + row.gd : row.gd}</td>
+                    <td><strong>${row.pts}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // ۴. نمایش مدیریت تیم‌ها
+      const teamsManagerContainer = document.getElementById("teamsManagerContainer");
+      if (!league) {
+        teamsManagerContainer.innerHTML = `<div class="empty-state"><i class="fa-solid fa-shield-halved"></i>لطفاً ابتدا یک لیگ انتخاب کنید.</div>`;
+      } else {
+        teamsManagerContainer.innerHTML = `
+          <div class="tag-container">
+            ${league.teams.map(t => `
+              <span class="tag-team">
+                <i class="fa-solid fa-shirt"></i> 
+                ${t}
+                <i class="fa-solid fa-xmark" style="color: var(--danger); cursor: pointer; margin-right: 6px;" onclick="deleteTeam('${t}')"></i>
+              </span>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    // لود اولیه صفحه
+    renderAll();
+  </script>
+</body>
+</html>
+
